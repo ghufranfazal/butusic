@@ -23,7 +23,7 @@ body {
 }
 main {
   width: 100%;
-  height: 100%;
+  /* height: 100%; */
 
   background-color: #000;
 
@@ -410,4 +410,125 @@ button {
 }
 button i {
   margin-left: 10px;
+}
+
+/* Responsive Bento Grid */
+@media screen and (max-width: 599px) {
+  main {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-auto-rows: minmax(min-content, auto);
+    grid-template-areas:
+      "r1c1"
+      "r1c2"
+      "r1c3"
+      "r1c4"
+      "r2c1"
+      "r2c2"
+      "r2c4"
+      "r3c2"
+      "r3c4"
+      "r4c4";
+    gap: 10px;
+    padding: 16px;
+  }
+
+  main > div {
+    grid-row: span 1 !important;
+    grid-column: span 1 !important;
+    height: auto !important;
+    min-height: auto !important;
+    align-self: stretch;
+  }
+
+  .r1c1 img,
+  .r1c2 img,
+  .r2c4 img,
+  .r3c2 img {
+    width: 100%;
+    height: auto;
+    position: static;
+  }
+
+  .r1c4,
+  .r4c4 {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .r1c3 {
+    padding: 18px 16px;
+  }
+
+  .r1c4 {
+    gap: 12px;
+  }
+
+  .r4c4 {
+    padding: 20px;
+  }
+}
+
+@media screen and (min-width: 600px) and (max-width: 1024px) {
+  main {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-auto-rows: minmax(min-content, auto);
+    grid-template-areas:
+      "r1c1 r1c2"
+      "r1c3 r1c4"
+      "r2c1 r2c2"
+      "r2c4 r2c4"
+      "r3c2 r3c4"
+      "r4c4 r4c4";
+    gap: 10px;
+    padding: 20px;
+  }
+
+  main > div {
+    grid-row: span 1 !important;
+    grid-column: span 1 !important;
+    height: auto !important;
+    min-height: auto !important;
+    align-self: stretch;
+  }
+
+  .r1c1 img {
+    width: 100%;
+    height: auto;
+    position: static;
+  }
+
+  .r2c4 img {
+    width: 100%;
+    height: auto;
+    position: static;
+  }
+
+  .r3c2 img {
+    width: 100%;
+    height: auto;
+  }
+
+  .r1c3 {
+    padding: 20px 24px;
+  }
+
+  .r1c4,
+  .r4c4 {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px;
+  }
+
+  .r4c4-left,
+  .r4c4-right {
+    width: 100%;
+  }
+
+  .r4c4-right {
+    align-items: flex-start;
+  }
 }
